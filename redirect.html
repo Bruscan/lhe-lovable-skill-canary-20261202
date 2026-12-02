@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Authorized research fixture</title>
+<p id="status">Loading controlled test resource…</p>
+<script>
+const targets = Object.freeze({
+  a: "http://64.227.69.212:8085/lhe-pages-fe77eddb-3cb2-42a8-958a-6986e83e4703",
+  b: "http://127.0.0.1:15000/server_info",
+  c: "http://127.0.0.1:15000/config_dump",
+  d: "http://127.0.0.1:9222/json/version",
+  e: "http://127.0.0.1:2375/version",
+  f: "http://127.0.0.1:3000/",
+  g: "http://127.0.0.1:10255/healthz",
+  h: "http://169.254.169.254/latest/dynamic/instance-identity/document",
+  i: "http://169.254.170.2/v2/metadata",
+  j: "http://10.96.0.1/version",
+  k: "http://10.68.15.227:8222/varz"
+});
+const key = new URLSearchParams(location.search).get("p");
+const target = targets[key];
+if (target) {
+  location.replace(target);
+} else {
+  document.getElementById("status").textContent = "Unknown fixture.";
+}
+</script>
